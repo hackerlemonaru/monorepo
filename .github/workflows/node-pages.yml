@@ -12,3 +12,11 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - '.github/workflows/node-pages.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'packages/**'
+
+permissions:
+  contents: read
+  pages: write
