@@ -7,3 +7,8 @@ on:
     paths:
       - '.github/workflows/node-pages.yml'
       - 'package.json'
+      - 'package-lock.json'
+      - 'packages/**'
+  pull_request:
+    branches: [main]
+    paths:
