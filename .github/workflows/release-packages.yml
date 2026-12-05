@@ -41,3 +41,16 @@ jobs:
         run: |
           if git diff --quiet; then
             echo "No package versions need a patch bump."
+            exit 0
+          fi
+
+          branch="release/packages-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add package-lock.json packages/*/package.json
+          git commit -m "Prepare changed package releases"
+          git push --set-upstream origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
