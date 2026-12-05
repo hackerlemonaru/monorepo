@@ -4,3 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       action:
+        description: Prepare a version PR or publish merged versions
+        required: true
+        type: choice
+        options:
+          - prepare
+          - publish
+
+permissions:
+  contents: write
+  id-token: write
+  pull-requests: write
+
+jobs:
+  prepare:
