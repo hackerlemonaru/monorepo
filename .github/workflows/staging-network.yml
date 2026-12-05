@@ -30,3 +30,10 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$STAGING_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
+      - name: Configure staging nodes
+        env:
+          STAGING_REMOTE_CONFIG: ${{ secrets.STAGING_REMOTE_CONFIG }}
+        run: |
+          printf '%s\n' "$STAGING_REMOTE_CONFIG" > "$RUNNER_TEMP/remote-nodes.json"
+          chmod 600 "$RUNNER_TEMP/remote-nodes.json"
+
