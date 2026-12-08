@@ -28,3 +28,10 @@ www/www/*.js
 /chain/demo/**/*.js
 /chain/block-worker.js
 
+.DS_Store
+.wireit
+
+packages/messages/exports
+packages/**/www/**/*.js
+packages/**/www/**/index.html
+packages/**/www/manifest.json
