@@ -14,3 +14,17 @@ yarn-error.log*
 node_modules
 
 # dotenv environment variables file
+.env
+
+.mnemonic
+.privatekey
+genesis-credentials/
+
+www/www/**/*.js
+www/www/*.js
+**/dist/**/*
+**/exports/**/*
+
+/chain/demo/**/*.js
+/chain/block-worker.js
+
