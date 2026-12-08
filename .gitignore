@@ -35,3 +35,5 @@ packages/messages/exports
 packages/**/www/**/*.js
 packages/**/www/**/index.html
 packages/**/www/manifest.json
+
+packages/**/www/**/*.ts
