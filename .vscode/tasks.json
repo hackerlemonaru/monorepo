@@ -9,3 +9,9 @@
       "problemMatcher": []
     },
     {
+      "label": "Leofcoin: Multi-node E2E",
+      "type": "shell",
+      "command": "npm run test:e2e",
+      "group": {
+        "kind": "test",
+        "isDefault": true
