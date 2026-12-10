@@ -24,3 +24,9 @@ package imports and on-disk data remain compatible.
 The workspace requires `@leofcoin/multi-wallet` 4.0.1 or later in the 4.x
 series. Version 4.0.0 restores some named-network backups with the wrong
 derivation path and must not be used. Version 4 changes mnemonic and child-key
+derivation, so existing v3 phrases may be invalid or derive different
+addresses. Back up existing identities with v3 and verify restored addresses
+before upgrading or transferring funds; do not assume a mnemonic alone
+reconstructs the same identity.
+
+## Local validator
