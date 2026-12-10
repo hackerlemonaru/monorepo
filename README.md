@@ -12,3 +12,15 @@ npm run build:workspaces          # Incremental build using successful-build cac
 npm run build:workspaces -- --dry-run --jobs 2
 ```
 
+Dependency, lockfile and shared build-config changes invalidate the affected
+cache. Use `--jobs` to bound parallel builds. `npm run build` / `build:core`
+remain available for the existing core-only build used during releases.
+Building packages does not start a node or change genesis, identities or chain data.
+
+`@leofcoin/storage` is maintained locally in [packages/storage](./packages/storage).
+Both core build/test scripts include it before dependent packages; existing
+package imports and on-disk data remain compatible.
+
+The workspace requires `@leofcoin/multi-wallet` 4.0.1 or later in the 4.x
+series. Version 4.0.0 restores some named-network backups with the wrong
+derivation path and must not be used. Version 4 changes mnemonic and child-key
