@@ -30,3 +30,10 @@ before upgrading or transferring funds; do not assume a mnemonic alone
 reconstructs the same identity.
 
 ## Local validator
+
+After building the workspace and creating genesis credentials, run the local `peach` validator with:
+
+```sh
+npm run validator
+```
+
