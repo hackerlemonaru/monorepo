@@ -6,3 +6,10 @@ import fs from 'node:fs'
 import { join } from 'path'
 import { CACHE_PATH } from './constants.js'
 
+class CacheStream extends Writable {
+  constructor(resolver) {
+    super()
+    this.resolver = resolver
+  }
+  _write(chunk, encoding, callback) {
+    this.resolver(chunk)
