@@ -13,3 +13,11 @@ class CacheStream extends Writable {
   }
   _write(chunk, encoding, callback) {
     this.resolver(chunk)
+
+    // fs.write(this.fd, chunk, callback)
+  }
+}
+
+class CompareStream extends Writable {
+  constructor({ resolver, path, project }) {
+    super()
