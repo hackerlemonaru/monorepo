@@ -26,3 +26,14 @@ class CompareStream extends Writable {
     this.project = project
   }
   async _construct(callback) {
+    try {
+      this.fd = await open(this.path)
+    } catch (error) {}
+    callback()
+  }
+  async _write(chunk, encoding, callback) {
+    let changed = true
+    const chunkString = chunk.toString('hex')
+    if (this.fd) {
+      await this.fd.close()
+      const hash = await readFile(this.path)
