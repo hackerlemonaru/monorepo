@@ -21,3 +21,8 @@ class CacheStream extends Writable {
 class CompareStream extends Writable {
   constructor({ resolver, path, project }) {
     super()
+    this.resolver = resolver
+    this.path = path
+    this.project = project
+  }
+  async _construct(callback) {
