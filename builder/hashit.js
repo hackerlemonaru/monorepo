@@ -47,3 +47,13 @@ class CompareStream extends Writable {
     this.resolver({ hash: chunkString, project: this.project, changed })
     // fs.write(this.fd, chunk, callback)
   }
+}
+
+const readAndCache = (file) =>
+  new Promise((resolve) => {
+    const hash = createHash('SHA1')
+    try {
+      const input = createReadStream(file)
+      input.pipe(hash).setEncoding('hex').pipe(new CacheStream(resolve))
+    } catch (error) {
+      console.error(error)
