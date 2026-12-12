@@ -37,3 +37,8 @@ class CompareStream extends Writable {
     if (this.fd) {
       await this.fd.close()
       const hash = await readFile(this.path)
+      console.log(hash.toString() === chunkString)
+      if (hash.toString() === chunkString) {
+        changed = false
+      }
+    }
