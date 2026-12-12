@@ -42,3 +42,8 @@ class CompareStream extends Writable {
         changed = false
       }
     }
+
+    if (changed) await writeFile(this.path, chunk)
+    this.resolver({ hash: chunkString, project: this.project, changed })
+    // fs.write(this.fd, chunk, callback)
+  }
