@@ -57,3 +57,16 @@ const readAndCache = (file) =>
       input.pipe(hash).setEncoding('hex').pipe(new CacheStream(resolve))
     } catch (error) {
       console.error(error)
+    }
+  })
+
+class HashStream extends Readable {
+  constructor(hashes, opt) {
+    super(opt)
+    this.hashes = hashes
+  }
+
+  _read() {
+    this.push(this.hashes)
+    this.push(null)
+  }
