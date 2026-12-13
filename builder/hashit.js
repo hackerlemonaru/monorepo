@@ -70,3 +70,12 @@ class HashStream extends Readable {
     this.push(this.hashes)
     this.push(null)
   }
+}
+
+const _createHash = (input) =>
+  new Promise((resolve) => {
+    const hash = createHash('SHA1')
+    new HashStream(input).pipe(hash).setEncoding('hex').pipe(new CacheStream(resolve))
+  })
+
+export default async ({ project, files }) => {
