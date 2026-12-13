@@ -79,3 +79,9 @@ const _createHash = (input) =>
   })
 
 export default async ({ project, files }) => {
+  // new Promise(async (resolve) => {
+  let changed = false
+  let originalHash
+  let promises = []
+
+  for (const file of files) {
