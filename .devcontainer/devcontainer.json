@@ -18,3 +18,15 @@
     "2000": {
       "label": "Leofcoin peer endpoint",
       "onAutoForward": "silent"
+    },
+    "8080": {
+      "label": "Leofcoin health endpoint",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.eol": "\n"
