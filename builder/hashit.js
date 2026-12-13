@@ -85,3 +85,17 @@ export default async ({ project, files }) => {
   let promises = []
 
   for (const file of files) {
+    promises.push(readAndCache(file))
+  }
+
+  const PROJECT_CACHE_PATH = join(CACHE_PATH, project)
+
+  if (promises.length === 0) return
+
+  try {
+    originalHash = (await readFile(PROJECT_CACHE_PATH)).toString()
+  } catch (error) {}
+
+  let hash
+  promises = await Promise.all(promises)
+  hash = await _createHash(promises.join())
