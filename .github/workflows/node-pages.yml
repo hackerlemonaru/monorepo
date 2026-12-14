@@ -63,3 +63,9 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
+          path: packages/node/www
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
