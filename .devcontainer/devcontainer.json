@@ -12,3 +12,10 @@
     "storage": "32gb"
   },
   "postCreateCommand": "npm ci",
+  "waitFor": "postCreateCommand",
+  "forwardPorts": [2000, 8080],
+  "portsAttributes": {
+    "2000": {
+      "label": "Leofcoin peer endpoint",
+      "onAutoForward": "silent"
+    },
