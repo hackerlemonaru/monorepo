@@ -19,3 +19,11 @@ jobs:
           cache: npm
       - name: Build chain and launcher with registry transports
         run: |
+          npm ci
+          npm run build:core
+      - name: Assemble isolated server candidate from the built packages
+        run: |
+          mkdir "$RUNNER_TEMP/pq-server"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/pq-server" -w @leofcoin/crypto -w @leofcoin/storage -w @leofcoin/addresses -w @leofcoin/lib -w @leofcoin/workers -w @leofcoin/chain -w @leofcoin/endpoints -w @leofcoin/launch-chain
+          cp test/pq-network.integration.js "$RUNNER_TEMP/pq-server/"
+          mkdir "$RUNNER_TEMP/pq-server/fixtures"
