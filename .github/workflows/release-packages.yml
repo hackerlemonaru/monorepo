@@ -6,3 +6,11 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      action:
+        description: Prepare a version PR or stage merged versions
+        required: true
+        type: choice
+        options:
+          - prepare
+          - stage
