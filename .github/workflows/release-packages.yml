@@ -35,3 +35,17 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
+          node-version: 24.x
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - name: Validate publishable workspace graph
+        run: node --test test/release-dependencies.test.js test/release-stage.test.js
+      - run: npm run release:prepare
+
+      - name: Create release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
