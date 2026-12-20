@@ -68,3 +68,16 @@ jobs:
             --body "Automatically detected and patch-bumped packages changed since their published npm gitHead."
 
   stage:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.action == 'stage' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    concurrency: npm-stage-main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
