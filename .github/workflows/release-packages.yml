@@ -94,3 +94,14 @@ jobs:
           if [[ "$(git rev-parse HEAD)" != "$RELEASE_SHA" ]]; then
             echo "::error::main has advanced. Wait for the new commit's checks."
             exit 1
+          fi
+          for workflow in test.yml pq-network.yml; do
+            for attempt in {1..50}; do
+              result=$(gh run list --workflow "$workflow" --branch main --event push --commit "$RELEASE_SHA" \
+                --limit 1 --json conclusion,status --jq '.[0] | .conclusion // .status')
+              case "$result" in
+                success) break ;;
+                queued|in_progress|waiting|pending|"") sleep 15 ;;
+                *) break ;;
+              esac
+            done
