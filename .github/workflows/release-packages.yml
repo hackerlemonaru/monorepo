@@ -61,3 +61,10 @@ jobs:
           git add package-lock.json packages/*/package.json
           git commit -m "Prepare changed package releases"
           git push --set-upstream origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Prepare changed package releases" \
+            --body "Automatically detected and patch-bumped packages changed since their published npm gitHead."
+
+  stage:
