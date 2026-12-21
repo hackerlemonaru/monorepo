@@ -45,3 +45,4 @@ jobs:
       - name: Verify transactions, cold-sync, and restart recovery
         env:
           LEOFCOIN_REMOTE_CONFIG: ${{ runner.temp }}/remote-nodes.json
+        run: npm run test:e2e:staging
