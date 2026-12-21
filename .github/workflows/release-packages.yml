@@ -122,3 +122,6 @@ jobs:
       - name: Validate publishable workspace graph
         run: node --test test/release-dependencies.test.js test/release-stage.test.js
       - name: Stage pending npm packages for review
+        env:
+          RELEASE_PACKAGES: ${{ inputs.packages }}
+        run: npm run release:stage
