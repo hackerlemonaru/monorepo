@@ -12,3 +12,9 @@ permissions:
 
 jobs:
   verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: staging
+    steps:
+      - uses: actions/checkout@v7
+        with:
