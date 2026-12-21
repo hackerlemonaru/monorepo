@@ -105,3 +105,13 @@ jobs:
                 *) break ;;
               esac
             done
+            if [[ "$result" != success ]]; then
+              echo "::error::$workflow is not green for $RELEASE_SHA ($result)."
+              exit 1
+            fi
+          done
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          cache: npm
