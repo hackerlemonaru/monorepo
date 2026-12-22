@@ -37,3 +37,10 @@ jobs:
       - name: Verify token snapshots and mnemonic utilities
         run: node --test packages/chain/test/contracts/token.js packages/mnemonic/test.js
 
+      - name: Verify Go websocket dependency and build
+        working-directory: packages/go-art
+        run: |
+          go mod verify
+          go test -mod=readonly ./...
+
+      - name: Verify PQ browser lifecycle and release boundaries
