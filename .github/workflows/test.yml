@@ -57,3 +57,13 @@ jobs:
           # Real browsers run once in the explicit gate above, not again when
           # the hosted runner happens to supply a global CHROME_BIN value.
           CHROME_BIN: ''
+        run: npm test
+
+      - name: Test shared genesis planner and browser controllers
+        run: npm test -w @leofcoin/lib -w @leofcoin/node
+
+      - name: Test packed launcher with registry transports and real genesis
+        run: npm run test:package -w @leofcoin/launch-chain
+
+      - name: Test durable faucet payouts and HTTP limits
+        run: npm test -w @leofcoin/faucet
