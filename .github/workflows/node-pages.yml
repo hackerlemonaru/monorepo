@@ -39,3 +39,12 @@ jobs:
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build browser-node dependencies
+        run: npm run build
+
+      - name: Test wallet signing and transaction flow
