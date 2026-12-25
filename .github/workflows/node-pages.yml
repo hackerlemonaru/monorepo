@@ -26,3 +26,16 @@ concurrency:
   group: github-pages
   cancel-in-progress: true
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          cache: npm
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
