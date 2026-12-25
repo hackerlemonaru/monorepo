@@ -11,3 +11,18 @@ on:
       - 'packages/**'
   pull_request:
     branches: [main]
+    paths:
+      - '.github/workflows/node-pages.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'packages/**'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
