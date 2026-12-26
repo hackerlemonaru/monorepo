@@ -45,3 +45,6 @@ jobs:
           retention-days: 7
           if-no-files-found: error
           path: |
+            ${{ runner.temp }}/pq-server/*.tgz
+            ${{ runner.temp }}/pq-server/package.json
+            ${{ runner.temp }}/pq-server/package-lock.json
