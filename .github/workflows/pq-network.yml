@@ -38,3 +38,10 @@ jobs:
       - name: SPQ quorum, minority stall, observer isolation, cold sync and restart
         timeout-minutes: 7
         working-directory: ${{ runner.temp }}/pq-server
+        run: node --test pq-network.integration.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pq-server-experimental
+          retention-days: 7
+          if-no-files-found: error
+          path: |
