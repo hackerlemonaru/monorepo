@@ -59,3 +59,13 @@ jobs:
       - name: Validate static site
         run: npm run validate:static -w @leofcoin/node
 
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: packages/node/www
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
