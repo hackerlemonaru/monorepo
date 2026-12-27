@@ -13,3 +13,9 @@ on:
         type: choice
         options:
           - prepare
+          - stage
+      packages:
+        description: Optional comma-separated public workspace names to retry (stage only)
+        type: string
+        required: false
+
