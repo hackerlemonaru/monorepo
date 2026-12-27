@@ -19,3 +19,10 @@ on:
         type: string
         required: false
 
+permissions: {}
+
+jobs:
+  prepare:
+    if: inputs.action == 'prepare' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
