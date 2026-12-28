@@ -45,3 +45,13 @@ jobs:
         run: node --test test/release-dependencies.test.js test/release-stage.test.js
       - run: npm run release:prepare
 
+      - name: Create release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "No package versions need a patch bump."
+            exit 0
+          fi
+
+          branch="release/packages-${GITHUB_RUN_ID}"
