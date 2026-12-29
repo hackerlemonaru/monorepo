@@ -120,3 +120,9 @@ jobs:
       - run: npm install --global npm@11.17.0
       - run: npm ci
       - name: Validate publishable workspace graph
+        run: node --test test/release-dependencies.test.js test/release-stage.test.js
+      - name: Stage pending npm packages for review
+        env:
+          RELEASE_PACKAGES: ${{ inputs.packages }}
+          RELEASE_MERGE_ONLY: ${{ github.event_name == 'workflow_run' && '1' || '0' }}
+        run: npm run release:stage
