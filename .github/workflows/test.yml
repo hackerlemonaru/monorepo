@@ -65,3 +65,10 @@ jobs:
       - name: Test packed launcher with registry transports and real genesis
         run: npm run test:package -w @leofcoin/launch-chain
 
+      - name: Test durable faucet payouts and HTTP limits
+        run: npm test -w @leofcoin/faucet
+
+      - name: Run multi-process E2E tests
+        run: node --test test/e2e/*.test.js
+
+      - name: Verify real transfers, cold sync and restart across isolated nodes
