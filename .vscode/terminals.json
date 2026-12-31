@@ -13,5 +13,3 @@
       "cd packages/chain",
       "npm run test"
     ]
-  }]
-}
